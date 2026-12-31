@@ -22,8 +22,17 @@ This GitHub repository contains everything I was able to find over a 6 year span
 
 The schematics you see on this page were drawn by me, with a lot of assistance from David Fenyes at osiweb.org. The intent was to design and build an AAMBER PEGASUS recreation. That never happened. As the scematics currently stand, they are not complete enough to build a system and are essentially a copy of the ones found in the Technosys manuals. The schematics in the manuals are known to have some quirks and possible errors.
 
-My recreation process has stalled, but fortunately, Neil has picked up the torch. A replica AAMBER PEGASUS has been designed, built, and tested by multiple people (including myself). To my surprise, Neil just lives on the other side of town!
+My Hardware recreation process has stalled, but fortunately, Neil has picked up the torch. A replica AAMBER PEGASUS has been designed, built, and tested by multiple people (including myself). To my surprise, Neil just lives on the other side of town!
 
 Here is a link to Neil's page:
 (https://github.com/Neil427/PEGASUS_2023_REVIVAL)
+
+Also check out some new games in development here:
+(https://github.com/Neoncluster/Pegasus-Space-Invaders)
+https://github.com/Neoncluster/Pegasus-Defender
+https://github.com/Neoncluster/Pegasus-Joust
+
+
+
+
 
