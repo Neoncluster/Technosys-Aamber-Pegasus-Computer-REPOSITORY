@@ -28,9 +28,10 @@ Here is a link to Neil's page:
 (https://github.com/Neil427/PEGASUS_2023_REVIVAL)
 
 Also check out some new games in development here:
-(https://github.com/Neoncluster/Pegasus-Space-Invaders)
-https://github.com/Neoncluster/Pegasus-Defender
-https://github.com/Neoncluster/Pegasus-Joust
+
+***Space Invaders II*** (https://github.com/Neoncluster/Pegasus-Space-Invaders)
+***Pegasus Defender*** (https://github.com/Neoncluster/Pegasus-Defender)
+***Pegasus Joust*** (https://github.com/Neoncluster/Pegasus-Joust)
 
 
 
