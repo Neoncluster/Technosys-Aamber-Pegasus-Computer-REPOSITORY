@@ -1,0 +1,3 @@
+gtime 500
+load joust_v072.bin,5000
+do pc=5000
