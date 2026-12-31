@@ -29,9 +29,9 @@ Here is a link to Neil's page:
 
 Also check out some new games in development here:
 
-***Space Invaders II*** (https://github.com/Neoncluster/Pegasus-Space-Invaders)
-***Pegasus Defender*** (https://github.com/Neoncluster/Pegasus-Defender)
-***Pegasus Joust*** (https://github.com/Neoncluster/Pegasus-Joust)
+***Space Invaders II*** (https://github.com/Neoncluster/Pegasus-Space-Invaders)  
+***Pegasus Defender*** (https://github.com/Neoncluster/Pegasus-Defender)  
+***Pegasus Joust*** (https://github.com/Neoncluster/Pegasus-Joust)  
 
 
 
