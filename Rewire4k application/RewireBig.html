@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aamber Pegasus EPROM rewiring, any size</title>
+<style>
+  body { background:#0b0f12; color:#e6eef3; font-family:Inter,system-ui,sans-serif; padding:20px; max-width:42rem; }
+  h1 { color:#bfe7a6; }
+  input,button,select { margin:6px 0; font:inherit; }
+  .small { font-size:0.85rem; color:#aaa; }
+</style>
+</head>
+<body>
+<h1>Aamber Pegasus EPROM rewiring</h1>
+<p>For images of any size: 4K, 8K, 16K, 32K and up.</p>
+
+<input type="file" id="file" accept=".bin,.rom">
+<br>
+<label>Direction:
+  <select id="dir">
+    <option value="_rewired">Pegasus → normal</option>
+    <option value="_pegasus">Normal → Pegasus</option>
+  </select>
+</label>
+<br>
+<button id="go">Rewire and download</button>
+<p id="status" role="status"></p>
+<p class="small">A0–A7 are reversed and the two data nibbles are swapped. A8 and above pass straight through, so each 4K block stays in its place. Both swaps undo themselves, so the direction only changes the output file name.</p>
+
+<script>
+// Reverse the low 8 address bits; all higher bits are unchanged
+function mapAddr(a) {
+  let low = 0;
+  for (let bit = 0; bit < 8; bit++) {
+    if (a & (1 << bit)) low |= 0x80 >> bit;
+  }
+  return (a - (a & 0xFF)) + low;
+}
+
+// D0-D3 <-> D4-D7
+const swapNibbles = b => ((b << 4) | (b >> 4)) & 0xFF;
+
+function rewire(raw) {
+  // Pad to a whole 256-byte page with 0xFF (blank EPROM)
+  const out = new Uint8Array(Math.ceil(raw.length / 256) * 256);
+  for (let a = 0; a < out.length; a++) {
+    const src = mapAddr(a);
+    out[a] = swapNibbles(src < raw.length ? raw[src] : 0xFF);
+  }
+  return out;
+}
+
+const status = document.getElementById('status');
+
+document.getElementById('go').addEventListener('click', async () => {
+  const file = document.getElementById('file').files[0];
+  if (!file) { status.textContent = 'Choose a file first.'; return; }
+  const raw = new Uint8Array(await file.arrayBuffer());
+  if (!raw.length) { status.textContent = 'That file is empty.'; return; }
+
+  const out = rewire(raw);
+  const url = URL.createObjectURL(new Blob([out], { type: 'application/octet-stream' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = file.name.replace(/\.(bin|rom)$/i, '') + document.getElementById('dir').value + '.bin';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  const padded = out.length - raw.length;
+  status.textContent = 'Downloaded ' + out.length + ' bytes' +
+    (padded ? ' (' + padded + ' bytes of padding added).' : '.');
+});
+</script>
+</body>
+</html>
